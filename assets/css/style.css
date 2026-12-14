@@ -1081,3 +1081,50 @@ html { scroll-behavior: smooth; }
   .about-copy .hero-intro p { font-size: 14px; }
   .profile-social { gap: 7px; }
 }
+
+
+/* Text-only publications: venue/year column + research details */
+.publication-section .post-header { margin-bottom: 24px; }
+.publication-group + .publication-group { margin-top: 34px; }
+.publication-group-title {
+  font-size: 14px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; color: #142c43;
+  padding-bottom: 12px; margin: 0;
+  border-bottom: 1px solid #dfe5eb;
+}
+.publication-entry {
+  display: grid; grid-template-columns: 128px minmax(0,1fr);
+  column-gap: 22px; padding: 24px 0;
+  border-bottom: 1px solid #e1e6eb; align-items: start;
+}
+.publication-venue {
+  display: flex; flex-direction: column; gap: 2px;
+  color: #9e7b16; font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .075em; line-height: 1.6;
+}
+.publication-details { min-width: 0; }
+.publication-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(18px,1.8vw,23px); color: #10253f;
+  font-weight: 700; line-height: 1.35; margin: 0 0 9px;
+}
+.publication-authors {
+  color: #526072; font-size: 13.5px; line-height: 1.65; margin: 0 0 12px;
+}
+.publication-authors strong { color: #152b43; font-weight: 700; }
+.publication-description { color: #526072; font-size: 14px; margin-bottom: 12px; }
+.publication-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.publication-links a, .publication-links a:visited {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 12px; color: #fff; background: #102b48;
+  border-radius: 6px; text-decoration: none;
+  font-size: 11px; font-weight: 700; letter-spacing: .045em;
+  transition: background .2s ease, transform .2s ease;
+}
+.publication-links a:hover { color: #fff; background: #285f88; transform: translateY(-1px); }
+.publication-pending { color: #64748b; font-size: 13.5px; padding: 17px 0; margin: 0; }
+@media (max-width: 600px) {
+  .publication-entry { grid-template-columns: 1fr; gap: 8px; padding: 20px 0; }
+  .publication-venue { flex-direction: row; gap: 10px; font-size: 11px; }
+  .publication-title { font-size: 19px; }
+}
