@@ -1128,3 +1128,188 @@ html { scroll-behavior: smooth; }
   .publication-venue { flex-direction: row; gap: 10px; font-size: 11px; }
   .publication-title { font-size: 19px; }
 }
+
+
+/* ── Experience: Minimal academic list ── */
+.experience-section .post-header { margin-bottom: 22px; }
+.experience-group + .experience-group { margin-top: 32px; }
+.experience-group-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #142c43;
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  border-bottom: 1px solid #dfe5eb;
+  margin: 0;
+  padding: 0 0 12px;
+}
+.experience-entry {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid #e1e6eb;
+  align-items: start;
+}
+.experience-logo {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border: 1px solid #dfe5eb;
+  border-radius: 10px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.experience-logo-initials {
+  color: #244968;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .025em;
+}
+.experience-logo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 5px;
+  background: #fff;
+}
+.experience-details { min-width: 0; }
+.experience-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 16px;
+}
+.experience-role {
+  font-size: 16px;
+  font-weight: 700;
+  color: #10253f;
+  line-height: 1.45;
+  margin: 0;
+}
+.experience-date {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.experience-institution {
+  color: #33465c;
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 3px 0 0;
+}
+.experience-location {
+  color: #8490a0;
+  font-size: 12px;
+  margin: 1px 0 8px;
+}
+.experience-description {
+  color: #526072;
+  font-size: 13.5px;
+  line-height: 1.7;
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .experience-entry { grid-template-columns: 46px minmax(0, 1fr); gap: 12px; padding: 19px 0; }
+  .experience-logo { width: 46px; height: 46px; }
+  .experience-heading { display: block; }
+  .experience-date { display: block; margin-top: 4px; white-space: normal; }
+  .experience-role { font-size: 15px; }
+}
+
+
+/* ── Education: institution-grouped cards ── */
+.education-section .post-header { margin-bottom: 22px; }
+.education-cards { display: grid; gap: 16px; }
+.education-card {
+  padding: 22px 24px;
+  border: 1px solid #dfe5eb;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(16, 37, 63, .025);
+}
+.education-institution-row { display: flex; align-items: center; gap: 16px; min-width: 0; }
+.education-logo {
+  position: relative; width: 54px; height: 54px; flex: 0 0 54px;
+  display: flex; align-items: center; justify-content: center;
+  border: 1px solid #dfe5eb; border-radius: 10px;
+  background: #f8fafc; overflow: hidden;
+}
+.education-logo-initials { color: #244968; font-size: 12px; font-weight: 700; }
+.education-logo img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  padding: 5px; background: #fff; object-fit: contain;
+}
+.education-institution-info { min-width: 0; }
+.education-institution {
+  color: #10253f; font-size: 16px; font-weight: 700; line-height: 1.4;
+  margin: 0 0 4px;
+}
+.education-location { color: #64748b; font-size: 13px; margin: 0; }
+.education-degrees { margin-top: 18px; border-top: 1px solid #e6eaef; }
+.education-degree { padding-top: 15px; }
+.education-degree + .education-degree {
+  border-top: 1px solid #e6eaef;
+  margin-top: 15px;
+}
+.education-degree-heading {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between; gap: 5px 16px;
+}
+.education-degree h4 {
+  margin: 0; color: #20344c; font-size: 14px; font-weight: 600; line-height: 1.55;
+}
+.education-date { color: #64748b; font-size: 12px; white-space: nowrap; }
+@media (max-width: 600px) {
+  .education-card { padding: 18px 16px; }
+  .education-institution-row { gap: 12px; }
+  .education-logo { width: 46px; height: 46px; flex-basis: 46px; }
+  .education-institution { font-size: 15px; }
+  .education-degree-heading { display: block; }
+  .education-date { display: block; margin-top: 5px; white-space: normal; }
+}
+
+
+/* ── Selected Projects: featured showcase (Option 3) ── */
+.projects-section .post-header { margin-bottom: 22px; }
+.projects-showcase { display: grid; gap: 14px; }
+.project-featured {
+  background: #f0f5f9;
+  border: 1px solid #dde8f1;
+  border-radius: 12px;
+  padding: 26px 28px;
+}
+.project-featured-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 12px; }
+.project-kicker { color: #54718d; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; }
+.project-symbol { display: inline-flex; align-items: center; justify-content: center; font-size: 26px; color: #315d82; }
+.project-featured h3 { font-size: 19px; line-height: 1.45; font-weight: 700; color: #10253f; margin: 0 0 12px; }
+.project-featured p { font-size: 14px; line-height: 1.75; color: #4d6174; margin: 0 0 17px; }
+.project-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.project-tags span {
+  font-size: 11.5px; font-weight: 500; color: #36516c;
+  padding: 4px 10px; background: #fff; border: 1px solid #e0e8ef; border-radius: 6px;
+}
+.project-secondary-list { display: grid; gap: 12px; }
+.project-secondary {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 13px;
+  background: #fff; border: 1px solid #e3e8ee; border-radius: 11px;
+  padding: 19px 21px;
+}
+.project-secondary-icon { color: #315d82; font-size: 21px; line-height: 1.5; }
+.project-secondary-content { min-width: 0; }
+.project-secondary h3 { color: #10253f; font-size: 15px; line-height: 1.5; font-weight: 700; margin: 0 0 6px; }
+.project-secondary p { font-size: 13.5px; color: #526072; line-height: 1.7; margin: 0 0 12px; }
+.project-secondary .project-tags span { background: #f6f8fa; }
+@media (max-width: 600px) {
+  .project-featured { padding: 20px 18px; }
+  .project-featured h3 { font-size: 17px; }
+  .project-secondary { padding: 16px 14px; gap: 10px; grid-template-columns: 26px minmax(0, 1fr); }
+  .project-secondary h3 { font-size: 14px; }
+}

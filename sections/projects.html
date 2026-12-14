@@ -1,13 +1,43 @@
-<!-- Projects section: edit this file to update this part of the site. -->
+<!-- Selected Projects: featured showcase + compact supporting projects -->
 <div class="wrapper">
-<article class="post">
-<header class="post-header">
-<h1 class="post-title" id="projects">Selected Projects</h1>
-</header>
-<div class="post-content">
-<p><strong>16-bit RISC Instruction Set Architecture (ISA) Design:</strong> Designed and implemented a compact 16-bit single-cycle RISC processor in Verilog, including instruction set definition, register file, ALU, and control unit. Developed module- and system-level testbenches.</p>
-<p><strong>Lane-Keeping Control Using LQR and State-Feedback:</strong> Implemented a four-state linear lateral vehicle model in MATLAB and designed LQR and state-feedback lane-keeping controllers for simulated straight and wet-road scenarios.</p>
-<p><strong>CUDA-Based Adaptive Thresholding:</strong> Designed and optimized a CUDA kernel for mean-based adaptive thresholding on grayscale images using shared memory tiling and thread-level parallelism, achieving a 26× kernel speedup.</p>
-</div>
-</article>
+  <section class="projects-section" aria-labelledby="projects">
+    <header class="post-header">
+      <h2 class="post-title" id="projects">Selected Projects</h2>
+    </header>
+
+    <div class="projects-showcase">
+      <article class="project-featured">
+        <div class="project-featured-top">
+          <span class="project-kicker">Featured Project</span>
+          <span class="project-symbol" aria-hidden="true"><i class="bi bi-cpu"></i></span>
+        </div>
+        <h3>16-bit RISC ISA Design and Verilog CPU Implementation</h3>
+        <p>Designed and implemented a compact 16-bit single-cycle RISC processor in Verilog, including the instruction set, register file, ALU, control unit, and instruction/data memory. Developed module- and system-level testbenches to verify arithmetic, memory operations, and control flow.</p>
+        <div class="project-tags" aria-label="Technologies used">
+          <span>Verilog</span><span>RTL Design</span><span>Computer Architecture</span>
+        </div>
+        <!-- Add a real project link here when available; do not use href="#". -->
+      </article>
+
+      <div class="project-secondary-list">
+        <article class="project-secondary">
+          <div class="project-secondary-icon" aria-hidden="true"><i class="bi bi-car-front"></i></div>
+          <div class="project-secondary-content">
+            <h3>Lane-Keeping Control Using LQR and State-Feedback</h3>
+            <p>Implemented a four-state lateral vehicle model in MATLAB and designed LQR and state-feedback controllers for straight-road and wet-road driving simulations.</p>
+            <div class="project-tags"><span>MATLAB</span><span>LQR</span><span>Control Systems</span></div>
+          </div>
+        </article>
+
+        <article class="project-secondary">
+          <div class="project-secondary-icon" aria-hidden="true"><i class="bi bi-lightning-charge"></i></div>
+          <div class="project-secondary-content">
+            <h3>CUDA-Based Adaptive Thresholding for Real-Time Image Processing</h3>
+            <p>Developed and optimized a CUDA image-thresholding kernel with shared-memory tiling and thread-level parallelism, achieving a 26× kernel speedup.</p>
+            <div class="project-tags"><span>CUDA</span><span>GPU Computing</span><span>Image Processing</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 </div>
