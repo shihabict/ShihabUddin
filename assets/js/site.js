@@ -82,3 +82,74 @@ function initializeTestimonials() {
   dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
   show(0);
 }
+
+
+const yearElement = document.getElementById("current-year");
+
+if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+}
+
+
+/* Mobile Navigation */
+
+function initMobileNavigation() {
+    const toggle = document.getElementById("mobileMenuToggle");
+    const navigation = document.getElementById("siteNavigation");
+
+    if (!toggle || !navigation) return;
+
+    function setMenuOpen(open) {
+        navigation.classList.toggle("is-open", open);
+
+        toggle.setAttribute(
+            "aria-expanded",
+            String(open)
+        );
+
+        toggle.setAttribute(
+            "aria-label",
+            open ? "Close navigation menu" : "Open navigation menu"
+        );
+
+        toggle.innerHTML = open
+            ? '<i class="bi bi-x-lg" aria-hidden="true"></i>'
+            : '<i class="bi bi-list" aria-hidden="true"></i>';
+    }
+
+    toggle.addEventListener("click", () => {
+        setMenuOpen(
+            !navigation.classList.contains("is-open")
+        );
+    });
+
+    // Close after selecting a navigation link
+    navigation.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            setMenuOpen(false);
+        });
+    });
+
+    // Close when returning to desktop layout
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 960) {
+            setMenuOpen(false);
+        }
+    });
+
+    // Close with Escape
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            setMenuOpen(false);
+        }
+    });
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener(
+        "DOMContentLoaded",
+        initMobileNavigation
+    );
+} else {
+    initMobileNavigation();
+}
