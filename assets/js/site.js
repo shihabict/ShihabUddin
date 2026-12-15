@@ -19,6 +19,7 @@ async function loadSections() {
 
   initializeNews();
   initializePublications();
+  initializeTestimonials();
 
   // The browser may handle initial anchors before content is inserted.
   if (window.location.hash) {
@@ -29,34 +30,26 @@ async function loadSections() {
 
 function initializeNews() {
   const SHOW = 4;
-  const items = [...document.querySelectorAll('#newsList li')];
+  const items = [...document.querySelectorAll('#newsList .news-entry')];
   const toggle = document.getElementById('newsToggle');
   if (!toggle) return;
 
-  items.forEach((item, index) => {
-    item.style.animationDelay = `${index * 0.06}s`;
-    if (index >= SHOW) {
-      item.classList.add('news-hidden');
-      item.style.animation = 'none';
-    }
-  });
+  items.slice(SHOW).forEach((item) => item.classList.add('news-hidden'));
   if (items.length <= SHOW) {
     toggle.hidden = true;
     return;
   }
 
   let expanded = false;
-  toggle.addEventListener('click', (event) => {
-    event.preventDefault();
+  toggle.addEventListener('click', () => {
     expanded = !expanded;
     items.slice(SHOW).forEach((item) => {
       item.classList.toggle('news-hidden', !expanded);
       item.classList.toggle('news-visible', expanded);
     });
-    toggle.textContent = expanded ? 'Show less' : 'Show more';
+    toggle.innerHTML = expanded ? 'Show less <span aria-hidden="true">↑</span>' : 'Show more <span aria-hidden="true">↓</span>';
     toggle.setAttribute('aria-expanded', String(expanded));
   });
-  toggle.setAttribute('aria-expanded', 'false');
 }
 
 function initializePublications() {
@@ -66,3 +59,26 @@ function initializePublications() {
 }
 
 document.addEventListener('DOMContentLoaded', loadSections);
+
+// Initialize after the HTML fragments have finished loading.
+function initializeTestimonials() {
+  const slider = document.querySelector('.testimonials-slider');
+  if (!slider) return;
+  const slides = [...slider.querySelectorAll('.testimonial-slide')];
+  const dots = [...slider.querySelectorAll('.testimonial-dot')];
+  const count = slider.querySelector('.testimonial-count');
+  if (!slides.length) return;
+  let active = 0;
+  function show(index) {
+    active = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => { slide.hidden = i !== active; });
+    dots.forEach((dot, i) => {
+      dot.setAttribute('aria-current', i === active ? 'true' : 'false');
+    });
+    if (count) count.textContent = `${active + 1} / ${slides.length}`;
+  }
+  slider.querySelector('.testimonial-prev')?.addEventListener('click', () => show(active - 1));
+  slider.querySelector('.testimonial-next')?.addEventListener('click', () => show(active + 1));
+  dots.forEach((dot, i) => dot.addEventListener('click', () => show(i)));
+  show(0);
+}

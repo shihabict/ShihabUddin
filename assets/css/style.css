@@ -1225,57 +1225,6 @@ html { scroll-behavior: smooth; }
 }
 
 
-
-
-
-/* Academic Service — Compact Editorial Layout */
-
-.academic-service-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.service-entry {
-    display: grid;
-    grid-template-columns: 52px minmax(0, 1fr);
-    gap: 16px;
-    align-items: start;
-}
-
-.service-year {
-    color: #a08020;
-    font-size: 13px;
-    font-weight: 600;
-}
-
-.service-detail {
-    margin: 0;
-    color: #475569;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-.service-detail strong {
-    color: #1e293b;
-    font-weight: 600;
-}
-
-@media (max-width: 480px) {
-    .service-entry {
-        grid-template-columns: 42px minmax(0, 1fr);
-        gap: 12px;
-    }
-}
-
-
-
-
-
-
-
-
-
 /* ── Education: institution-grouped cards ── */
 .education-section .post-header { margin-bottom: 22px; }
 .education-cards { display: grid; gap: 16px; }
@@ -1328,6 +1277,34 @@ html { scroll-behavior: smooth; }
 }
 
 
+
+
+
+/* Download CV Button */
+.hero-primary-link,
+.hero-primary-link:link,
+.hero-primary-link:visited {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background: #2b6189;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.hero-primary-link:hover {
+    background: #204c70;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.hero-primary-link .bi {
+    font-size: 17px;
+}
+
+
 /* ── Selected Projects: featured showcase (Option 3) ── */
 .projects-section .post-header { margin-bottom: 22px; }
 .projects-showcase { display: grid; gap: 14px; }
@@ -1364,3 +1341,84 @@ html { scroll-behavior: smooth; }
   .project-secondary { padding: 16px 14px; gap: 10px; grid-template-columns: 26px minmax(0, 1fr); }
   .project-secondary h3 { font-size: 14px; }
 }
+
+
+/* ── Recent News: compact category feed ── */
+.news-section .post-header { margin-bottom: 16px; }
+.news-section .post-title { display: flex; align-items: center; gap: 10px; }
+.news-section .post-title .bi { color: #315d82; font-size: .88em; }
+#newsList.news-feed { list-style: none; padding: 0; margin: 0; }
+#newsList.news-feed .news-entry {
+  display: block;
+  padding: 12px 0 13px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid #e5e9ee;
+  border-radius: 0;
+  background: transparent;
+  animation: none;
+  transform: none;
+  transition: none;
+}
+#newsList.news-feed .news-entry:hover { border-left: 0; transform: none; background: transparent; }
+#newsList.news-feed .news-entry:last-child { border-bottom: 0; }
+.news-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 5px; }
+.news-date { color: #a08020; font-size: 12px; font-weight: 650; letter-spacing: .04em; }
+.news-category {
+  display: inline-flex; align-items: center; padding: 2px 8px;
+  border: 1px solid #dfe7f0; border-radius: 5px;
+  background: #f3f6f9; color: #315d82;
+  text-transform: uppercase; letter-spacing: .045em;
+  font-size: 10px; font-weight: 650; line-height: 1.6;
+}
+.news-category-research { color: #53657b; background: #f4f5f7; border-color: #e6e8eb; }
+.news-category-conference { color: #72603d; background: #f8f5ec; border-color: #ede5d3; }
+.news-description { margin: 0; color: #465466; font-size: 14px; line-height: 1.65; }
+.news-description strong { color: #182d46; font-weight: 650; }
+#newsList.news-feed .news-entry.news-hidden { display: none; }
+#newsList.news-feed .news-entry.news-visible { display: block; max-height: none; padding: 12px 0 13px; opacity: 1; }
+.news-section .news-toggle {
+  cursor: pointer; font: inherit; font-size: 12px; font-weight: 600;
+  margin-top: 12px; padding: 6px 14px;
+}
+.news-section .news-toggle[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #newsList.news-feed .news-entry { animation: none !important; transition: none !important; }
+}
+
+
+/* ── Compact, manual testimonial slider ── */
+.testimonials-section .post-header { margin-bottom: 18px; }
+.testimonials-slider { max-width: 100%; }
+.testimonial-slides {
+  background: #f5f7fa;
+  border: 1px solid #e4eaf0;
+  border-radius: 12px;
+  padding: clamp(20px, 3vw, 34px);
+}
+.testimonial-slide { display: block; margin: 0; }
+.testimonial-slide[hidden] { display: none !important; }
+.testimonial-quote-mark { display: block; color: #315d82; font-family: Georgia, serif; font-size: 46px; line-height: .65; margin-bottom: 14px; }
+.testimonial-quote { margin: 0; padding: 0; border: 0; color: #344255; font-style: normal; }
+.testimonial-quote p { font-size: 15px; line-height: 1.75; margin: 0 0 22px; }
+.testimonial-person { display: flex; gap: 12px; align-items: center; border-top: 1px solid #e0e6ed; padding-top: 18px; }
+.testimonial-avatar { flex: 0 0 42px; width: 42px; height: 42px; overflow: hidden; border-radius: 50%; background: #e1e9f1; display: grid; place-items: center; }
+.testimonial-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.testimonial-avatar-initials { font-size: 12px; font-weight: 700; color: #315d82; }
+.testimonial-person-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.testimonial-person-text strong { font-size: 13.5px; color: #142c46; font-weight: 650; }
+.testimonial-person-text > span { font-size: 12.5px; color: #68778a; }
+.testimonial-controls { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-top: 13px; }
+.testimonial-dots, .testimonial-arrows { display: flex; gap: 8px; align-items: center; }
+.testimonial-dot { width: 9px; height: 9px; padding: 0; background: #cbd5df; border: 0; border-radius: 99px; cursor: pointer; transition: background .2s, width .2s; }
+.testimonial-dot[aria-current="true"] { width: 23px; background: #315d82; }
+.testimonial-arrow { width: 34px; height: 34px; border: 1px solid #dbe3eb; background: #fff; color: #315d82; border-radius: 50%; display: inline-grid; place-items: center; cursor: pointer; }
+.testimonial-arrow:hover { background: #315d82; border-color: #315d82; color: #fff; }
+.testimonial-count { margin-right: 6px; font-size: 12px; color: #708094; font-variant-numeric: tabular-nums; }
+.testimonial-arrow:focus-visible, .testimonial-dot:focus-visible { outline: 2px solid #315d82; outline-offset: 3px; }
+@media (max-width: 480px) {
+  .testimonial-controls { gap: 8px; }
+  .testimonial-dots { gap: 6px; }
+  .testimonial-quote p { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .testimonial-dot { transition: none; } }
